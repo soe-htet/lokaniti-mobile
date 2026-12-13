@@ -33,6 +33,14 @@ yarn-error.*
 # local env files
 .env*.local
 
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# EAS local credentials
+credentials.json
+
 # typescript
 *.tsbuildinfo
 

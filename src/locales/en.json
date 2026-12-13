@@ -1,0 +1,104 @@
+{
+  "common": {
+    "appName": "Lokaniti",
+    "subtitle": "A Guide to Life",
+    "retry": "Retry",
+    "cancel": "Cancel",
+    "back": "Back",
+    "tryAgain": "Please try again.",
+    "missingText": "Section text is unavailable in the source.",
+    "noContent": "No verse content is available.",
+    "savedDataError": "Saved reading data could not be loaded. Please retry.",
+    "loading": "Loading…"
+  },
+  "navigation": {
+    "home": "Home",
+    "chapters": "Chapters",
+    "search": "Search",
+    "bookmarks": "Bookmarks",
+    "settings": "Settings"
+  },
+  "home": {
+    "daily": "Daily Wisdom",
+    "readVerse": "Read a Verse",
+    "random": "Read a Random Verse",
+    "continue": "Continue Reading",
+    "viewAll": "View All",
+    "openSettings": "Open Settings"
+  },
+  "chapters": {
+    "fallback": "Chapter {{number}}",
+    "sections": "Sections: {{number}}",
+    "notFound": "Chapter not found."
+  },
+  "reader": {
+    "section": "Section {{number}}",
+    "position": "Section {{position}} / {{total}}",
+    "positionLabel": "Reading position",
+    "previous": "Previous",
+    "next": "Next",
+    "explanation": "Explanation",
+    "notFound": "Section not found.",
+    "saveError": "Could not save reading position",
+    "saveHint": "You can keep reading, or retry saving.",
+    "share": "Share Verse",
+    "shareError": "Could not share verse",
+    "open": "Open this section in the reader"
+  },
+  "bookmarks": {
+    "add": "Bookmark Verse",
+    "remove": "Remove Bookmark",
+    "saveError": "Could not save bookmark",
+    "sort": "Sort by",
+    "recent": "Recently bookmarked",
+    "book": "Original book order",
+    "emptyTitle": "No bookmarks yet",
+    "emptyHint": "Save a verse by tapping the bookmark icon while reading.",
+    "recentShort": "Recently added",
+    "bookShort": "Book order",
+    "savedCount": "{{number}} saved"
+  },
+  "search": {
+    "placeholder": "Search words or phrases",
+    "inputLabel": "Search verses",
+    "clear": "Clear search",
+    "results": "Matching verses: {{number}}",
+    "initialTitle": "Find a verse",
+    "initialHint": "Search chapter titles, verses and explanations in Myanmar or English, including Pali text present in the source.",
+    "noResults": "No matching verses",
+    "noResultsHint": "Try a different word or a shorter phrase.",
+    "chapterMatch": "Matching chapter title"
+  },
+  "settings": {
+    "language": "Language",
+    "my": "မြန်မာ",
+    "en": "English",
+    "fontSize": "Reading Font Size",
+    "small": "Small",
+    "medium": "Medium",
+    "large": "Large",
+    "preview": "Reading Preview",
+    "about": "About Lokaniti",
+    "aboutText": "Lokaniti is a traditional guide to life and moral conduct. This app offers offline reading, bookmarking and sharing of its wisdom.",
+    "version": "Version {{version}}",
+    "unknownVersion": "Unavailable",
+    "loadError": "Could not load settings.",
+    "saveError": "Your change could not be saved. Please retry saving.",
+    "retrySave": "Retry Saving"
+  },
+  "notifications": {
+    "heading": "Notifications",
+    "toggle": "Daily reminder",
+    "time": "Reminder time",
+    "title": "Daily Wisdom",
+    "body": "Take a moment to read today's Lokaniti verse.",
+    "off": "Reminders are off.",
+    "active": "Daily reminder scheduled.",
+    "denied": "Allow notifications to enable reminders.",
+    "blocked": "Notifications are blocked. Allow them in device settings, then turn the reminder on.",
+    "open": "Open device settings",
+    "error": "Could not update the reminder. Check your settings and retry.",
+    "done": "Done",
+    "openError": "Could not open device settings."
+  }
+}
