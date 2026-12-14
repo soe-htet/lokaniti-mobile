@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "Lokaniti",
-    "slug": "lokaniti-mobile",
+    "slug": "lokaniti-v2",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
@@ -49,6 +49,17 @@
       "typedRoutes": true,
       "reactCompiler": true
     },
-    "backgroundColor": "#FAF7EF"
+    "backgroundColor": "#FAF7EF",
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "323341f0-19bc-49d8-930e-a4f3d93fa268"
+      }
+    },
+    "owner": "soe-htet"
   }
 }
