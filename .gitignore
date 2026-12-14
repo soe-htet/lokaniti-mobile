@@ -38,6 +38,9 @@ yarn-error.*
 .env.*
 !.env.example
 
+# Remove build
+*.apk
+
 # EAS local credentials
 credentials.json
 
