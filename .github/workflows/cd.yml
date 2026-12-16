@@ -25,11 +25,31 @@ jobs:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
         run: eas whoami
 
-      - name: Check Android build environment
+      - name: Build Android APK
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
         run: |
-          java -version
-          echo "JAVA_HOME: $JAVA_HOME"
-          echo "ANDROID_HOME: $ANDROID_HOME"
-          ls "$ANDROID_HOME/platforms"
-          ls "$ANDROID_HOME/build-tools"
-          ls "$ANDROID_HOME/ndk"
+          mkdir -p build
+          eas build \
+            --platform android \
+            --profile preview \
+            --local \
+            --non-interactive \
+            --output ./build/lokaniti-preview.apk
+
+      - name: Upload Android APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: lokaniti-preview
+          path: ./build/lokaniti-preview.apk
+          retention-days: 7
+          if-no-files-found: error
+
+      # - name: Check Android build environment
+      #   run: |
+      #     java -version
+      #     echo "JAVA_HOME: $JAVA_HOME"
+      #     echo "ANDROID_HOME: $ANDROID_HOME"
+      #     ls "$ANDROID_HOME/platforms"
+      #     ls "$ANDROID_HOME/build-tools"
+      #     ls "$ANDROID_HOME/ndk"
