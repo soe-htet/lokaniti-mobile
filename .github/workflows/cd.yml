@@ -2,6 +2,15 @@ name: Lokaniti Mobile CD
 
 on:
   workflow_dispatch:
+    inputs:
+      profile:
+        description: "Select build profile"
+        required: true
+        default: "preview"
+        type: choice
+        options:
+          - preview
+          - production
 
 jobs:
   build:
@@ -28,22 +37,30 @@ jobs:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
         run: eas whoami
 
-      - name: Build Android APK
+      - name: Build Android application
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+          BUILD_PROFILE: ${{ inputs.profile }}
         run: |
           mkdir -p build
+
+          if [ "$BUILD_PROFILE" = "preview" ]; then
+            EXTENSION="apk"
+          else
+            EXTENSION="aab"
+          fi
+
           eas build \
             --platform android \
-            --profile preview \
+            --profile "$BUILD_PROFILE" \
             --local \
             --non-interactive \
-            --output ./build/lokaniti-preview.apk
+            --output "./build/lokaniti-$BUILD_PROFILE.$EXTENSION"
 
-      - name: Upload Android APK
+      - name: Upload Android artifact
         uses: actions/upload-artifact@v7
         with:
-          name: lokaniti-preview
-          path: ./build/lokaniti-preview.apk
+          name: lokaniti-${{ inputs.profile }}
+          path: ./build/lokaniti-${{ inputs.profile }}.*
           retention-days: 7
           if-no-files-found: error
