@@ -17,6 +17,9 @@ jobs:
           node-version: "22"
           cache: "npm"
 
+      - name: Install dependencies
+        run: npm ci
+
       - name: Install EAS CLI
         run: npm install -g eas-cli
 
@@ -44,12 +47,3 @@ jobs:
           path: ./build/lokaniti-preview.apk
           retention-days: 7
           if-no-files-found: error
-
-      # - name: Check Android build environment
-      #   run: |
-      #     java -version
-      #     echo "JAVA_HOME: $JAVA_HOME"
-      #     echo "ANDROID_HOME: $ANDROID_HOME"
-      #     ls "$ANDROID_HOME/platforms"
-      #     ls "$ANDROID_HOME/build-tools"
-      #     ls "$ANDROID_HOME/ndk"
