@@ -19,7 +19,7 @@
         "monochromeImage": "./assets/images/icon.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.soehtet.lokanitv2"
+      "package": "com.soehtet.lokaniti.v2"
     },
     "web": {
       "output": "static",
