@@ -12,6 +12,12 @@ on:
           - preview
           - production
 
+      submit:
+        description: "Submit to Google Play Internal testing"
+        required: true
+        default: false
+        type: boolean
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -64,3 +70,14 @@ jobs:
           path: ./build/lokaniti-${{ inputs.profile }}.*
           retention-days: 7
           if-no-files-found: error
+
+      - name: Submit to Google Play
+        if: ${{ inputs.profile == 'production' && inputs.submit }}
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          eas submit \
+            --platform android \
+            --profile production \
+            --path ./build/lokaniti-production.aab \
+            --non-interactive

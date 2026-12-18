@@ -40,6 +40,7 @@ yarn-error.*
 
 # Remove build
 *.apk
+build/
 
 # EAS local credentials
 credentials.json
